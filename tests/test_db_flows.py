@@ -1,10 +1,8 @@
 """The database-backed flows, end to end, against a real Postgres.
 
 Skipped unless TEST_DATABASE_URL points at a migrated, disposable database —
-the schema is Postgres-only (JSONB, RLS), so SQLite cannot stand in:
-
-    TEST_DATABASE_URL=postgresql+asyncpg://postgres@localhost/backpac_test \\
-        pytest tests/test_db_flows.py
+the schema is Postgres-only (JSONB, RLS), so SQLite cannot stand in. The README
+has the commands that start and migrate one.
 
 Every table is truncated before each test. Never point this at a database
 anyone cares about.
