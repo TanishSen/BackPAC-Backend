@@ -52,15 +52,16 @@ pytest
 18 of the 75 tests need a real PostgreSQL and are skipped without one. To run them all, start a throwaway database:
 
 ```bash
-docker run -d --rm --name backpac-test -p 5433:5432 \
+docker run -d --rm --name backpac-test -p 127.0.0.1:5434:5432 \
   -e POSTGRES_HOST_AUTH_METHOD=trust -e POSTGRES_DB=backpac_test postgres:17-alpine
+for i in $(seq 30); do docker exec backpac-test pg_isready -qh 127.0.0.1 && break; sleep 1; done
 docker exec -i backpac-test psql -h 127.0.0.1 -U postgres -d backpac_test < tests/supabase_roles.sql
-export TEST_DATABASE_URL=postgresql+asyncpg://postgres@localhost:5433/backpac_test
+export TEST_DATABASE_URL=postgresql+asyncpg://postgres@localhost:5434/backpac_test
 DATABASE_URL=$TEST_DATABASE_URL alembic upgrade head
 pytest
 ```
 
-The database tests empty every table, so never point them at data you need.
+Stop it with `docker stop backpac-test`. The database tests empty every table, so never point them at data you need.
 
 ## Read more
 
